@@ -63,7 +63,7 @@ I build AI automation systems and agents for **clinics, gyms, and studios** — 
 
 - WhatsApp: [+55 85 98932-1168](https://wa.me/5585989321168)
 - Email: dimitrearaujo@gmail.com
-- LinkedIn: [linkedin.com/in/dimitrearaújo](https://www.linkedin.com/in/dimitrear%C3%BAjo/)
+- LinkedIn: [linkedin.com/in/dimitrearaujo](https://www.linkedin.com/in/dimitrearaujo/)
 
 ---
 

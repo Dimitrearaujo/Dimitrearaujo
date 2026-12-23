@@ -1,137 +1,109 @@
-🇺🇸 [English](#english) | 🇧🇷 [Português](#português)
+# Dimitre Araújo
 
----
+[English](#english) · [Português](#português)
 
 ## English
 
-# Hi, I'm Dimitre Araújo
+AI Engineer and founder of [CD Tech](https://cdtech-site.pages.dev), in Fortaleza, Brazil. I build products that use LLMs, and most of my work is on what keeps them reliable in production: cost, privacy, evaluation and knowing when not to call the model.
 
-**Founder of CD Tech** — AI Automation & Agents for Small Businesses | Fortaleza, Brazil
+### How I work
 
----
+- I use an LLM only where it beats a rule. Everything else is deterministic, typed and testable.
+- An expensive mistake is never executed on its own. The automation prepares, and a person approves.
+- Prompts are code. When the prompt changes, the evals run against the same prompt used in production.
 
-### What I do
+### Products
 
-I build AI automation systems and agents for **clinics, gyms, and studios** — cutting operational costs and increasing revenue without growing the team.
+The code for these is private, so here is what each one does and how it is built.
 
-- **24/7 automated customer service** — WhatsApp bots, scheduling, appointment reminders, patient re-engagement
-- **AI-powered lead capture** — landing pages + automated business diagnosis via LLM
-- **Outbound prospecting** — lead scraping + multi-channel outreach with anti-block rate limiter
-- **Sales agents** — call analysis, objection simulator, quote generator
+**[Nara](https://sejanara.com.br)** is a customer management system for stores, with WhatsApp and Instagram in the same place. It is currently in pilot.
 
----
+- Claude drafts the message from facts in the database. The store owner reads it, edits it and sends it.
+- When a store imports a spreadsheet, the model sees only column titles and formats, never customer data.
+- Questions about sales are answered by rules and SQL, with no model involved, because a sales number can't be made up.
+- Every model call has a timeout, a cost cap and a log entry. Evals against the real model run in CI.
+- Each store's data is isolated with RLS in Postgres, and the project has more than 1,300 automated tests.
+- Built with TypeScript, React and Supabase (Postgres and Edge Functions on Deno).
 
-### Stack
+**[Aran](https://play.google.com/store/apps/details?id=br.com.cdtech.aran)** is an Android app for a shop's stock, sales and store credit. It is live on Google Play in Brazil, with a free plan.
 
-![Python](https://img.shields.io/badge/Python-3776AB?style=flat&logo=python&logoColor=white)
-![FastAPI](https://img.shields.io/badge/FastAPI-009688?style=flat&logo=fastapi&logoColor=white)
-![Claude API](https://img.shields.io/badge/Claude%20API-D4A27F?style=flat&logoColor=white)
-![n8n](https://img.shields.io/badge/n8n-EA4B71?style=flat&logo=n8n&logoColor=white)
-![Evolution API](https://img.shields.io/badge/Evolution%20API-25D366?style=flat&logo=whatsapp&logoColor=white)
-![Supabase](https://img.shields.io/badge/Supabase-3ECF8E?style=flat&logo=supabase&logoColor=white)
-![Docker](https://img.shields.io/badge/Docker-2496ED?style=flat&logo=docker&logoColor=white)
-![Cloudflare](https://img.shields.io/badge/Cloudflare-F38020?style=flat&logo=cloudflare&logoColor=white)
+- In the top plan, Claude drafts the message the shop sends to its customer.
+- Built with React Native, Expo and Supabase.
 
----
+**[Zelo](https://sejazelo.com)** is a desktop app for teams that support customers on WhatsApp.
 
-### Industries served
+- It keeps a local database and has license keys and signed automatic updates.
+- Built with Tauri, Svelte, Node and SQLite.
 
-| Segment | Automations |
+### Open code
+
+| Repository | What it does |
 |---|---|
-| Healthcare clinics (dental, vet, aesthetic) | 24/7 receptionist, appointment confirmation, no-show recovery, Google review collection |
-| Gyms & Studios | Lead qualification, student reactivation, automated billing |
-| Small B2B businesses | Outbound prospecting, BANT sales agent, lead diagnosis |
+| [mcp-server-python](https://github.com/Dimitrearaujo/mcp-server-python) | MCP server with three tools: knowledge base search, business context and summarization |
+| [langchain-agent-processos](https://github.com/Dimitrearaujo/langchain-agent-processos) | ReAct agent with four custom tools that looks for bottlenecks in a business process |
+| [rag-python-documentos](https://github.com/Dimitrearaujo/rag-python-documentos) | RAG with no framework: PDF ingestion, embeddings, vector search in SQLite and answers from Claude |
+| [claude-ops-agent](https://github.com/Dimitrearaujo/claude-ops-agent) | Reads a task list, finds what is overdue and sends a summary to Slack or email |
+| [shopify-automation-hub](https://github.com/Dimitrearaujo/shopify-automation-hub) | Receives Shopify webhooks with HMAC verification and forwards them to Notion, Slack and Klaviyo |
+| [n8n-processamento-nf](https://github.com/Dimitrearaujo/n8n-processamento-nf) | n8n workflow that turns invoices received by email into spreadsheet rows |
 
----
+### Background
 
-### Projects
-
-| Project | Description | Stack |
-|---|---|---|
-| [lead-machine-lite](https://github.com/Dimitrearaujo/lead-machine-lite) | Public LP + automated business diagnosis via Claude API | Python, FastAPI, Cloudflare Tunnel |
-| [whatsapp-prospecting-engine](https://github.com/Dimitrearaujo/whatsapp-prospecting-engine) | Outbound prospecting engine with anti-block rate limiter | Python, Evolution API, Resend, SQLite |
-| [agente-clinica-whatsapp](https://github.com/Dimitrearaujo/agente-clinica-whatsapp) | 5 WhatsApp agents for clinics: 24/7 receptionist, confirmation, re-engagement, NPS and manager dashboard | Python, FastAPI, Claude API, SQLite |
-| [rag-python-documentos](https://github.com/Dimitrearaujo/rag-python-documentos) | Pure Python RAG — PDF ingestion, embeddings, SQLite vectorstore, cosine similarity, Claude generator | Python, OpenAI Embeddings, Claude API |
-| [multi-agent-vendas-python](https://github.com/Dimitrearaujo/multi-agent-vendas-python) | 5 sales agents: business diagnosis, BANT qualification, call analysis, proposal and objection simulator | Python, Claude API |
-| [n8n-agente-whatsapp-enterprise](https://github.com/Dimitrearaujo/n8n-agente-whatsapp-enterprise) | Enterprise WhatsApp agent with RAG, Redis cache and human escalation | n8n, OpenRouter, Supabase |
-| [n8n-clinica-multiagentes](https://github.com/Dimitrearaujo/n8n-clinica-multiagentes) | Virtual medical secretary with 3 specialist doctors and CRM | n8n, OpenAI |
-| [n8n-sistema-delivery-ia](https://github.com/Dimitrearaujo/n8n-sistema-delivery-ia) | Full delivery system with 7 AI agents | n8n, OpenAI, Airtable, Supabase |
-
----
+I come from 17 years in IT support and infrastructure, keeping other people's systems running. That is where I got the habit of asking how something breaks before asking whether it works.
 
 ### Contact
 
-- WhatsApp: [+55 85 98932-1168](https://wa.me/5585989321168)
-- Email: dimitrearaujo@gmail.com
-- LinkedIn: [linkedin.com/in/dimitrearaujo](https://www.linkedin.com/in/dimitrearaujo/)
+[Website](https://cdtech-site.pages.dev) · [LinkedIn](https://www.linkedin.com/in/dimitrearaujo/) · [WhatsApp](https://wa.me/5585989321168) · dimitrearaujo@gmail.com
 
 ---
 
 ## Português
 
-# Olá, sou Dimitre Araújo
+Engenheiro de IA e fundador da [CD Tech](https://cdtech-site.pages.dev), em Fortaleza. Construo produtos que usam LLM, e a maior parte do meu trabalho está no que faz eles aguentarem produção: custo, privacidade, avaliação e saber quando não chamar o modelo.
 
-**Fundador da CD Tech** — Automação e Agentes IA para Pequenos Negócios | Fortaleza, CE
+### Como eu trabalho
 
----
+- LLM só onde ele ganha da regra. O resto é determinístico, tipado e testável.
+- O erro caro nunca é executado sozinho. A automação prepara, e quem aprova é gente.
+- Prompt é código. Mudou o prompt, rodam os evals com o mesmo prompt de produção.
 
-### O que faço
+### Produtos
 
-Construo sistemas de automação e agentes de IA para **clínicas, academias e studios** — reduzindo custo operacional e aumentando faturamento sem aumentar equipe.
+O código deles é privado, então aqui vai o que cada um faz e como foi construído.
 
-- **Atendimento automatizado 24/7** — WhatsApp, agendamento, confirmação, resgate de faltosos
-- **Captação de leads com IA** — landing page + diagnóstico empresarial automatizado via LLM
-- **Prospecção outbound** — scraping de leads + disparo multicanal com rate limiter anti-bloqueio
-- **Agentes de vendas** — análise de call, simulador de objeções, gerador de orçamento
+**[Nara](https://sejanara.com.br)** é um sistema de clientes pra loja, com o WhatsApp e o Instagram no mesmo lugar. Está em piloto.
 
----
+- O Claude escreve o rascunho da mensagem com os fatos do banco. A dona da loja lê, ajusta e manda.
+- Na importação de planilha, o modelo só vê o título e o formato de cada coluna, nunca o dado das clientes.
+- Pergunta sobre venda é respondida por regra e SQL, sem modelo, porque número de venda não pode sair inventado.
+- Toda chamada ao modelo tem timeout, teto de custo e registro. Os evals com o modelo real rodam no CI.
+- Os dados de cada loja são isolados por RLS no Postgres, e o projeto tem mais de 1.300 testes automáticos.
+- Feito com TypeScript, React e Supabase (Postgres e Edge Functions em Deno).
 
-### Stack
+**[Aran](https://play.google.com/store/apps/details?id=br.com.cdtech.aran)** é um aplicativo Android de estoque, vendas e fiado da loja. Está na Google Play, com plano grátis.
 
-![Python](https://img.shields.io/badge/Python-3776AB?style=flat&logo=python&logoColor=white)
-![FastAPI](https://img.shields.io/badge/FastAPI-009688?style=flat&logo=fastapi&logoColor=white)
-![Claude API](https://img.shields.io/badge/Claude%20API-D4A27F?style=flat&logoColor=white)
-![n8n](https://img.shields.io/badge/n8n-EA4B71?style=flat&logo=n8n&logoColor=white)
-![Evolution API](https://img.shields.io/badge/Evolution%20API-25D366?style=flat&logo=whatsapp&logoColor=white)
-![Supabase](https://img.shields.io/badge/Supabase-3ECF8E?style=flat&logo=supabase&logoColor=white)
-![Docker](https://img.shields.io/badge/Docker-2496ED?style=flat&logo=docker&logoColor=white)
-![Cloudflare](https://img.shields.io/badge/Cloudflare-F38020?style=flat&logo=cloudflare&logoColor=white)
+- No plano Completo, o Claude escreve o rascunho da mensagem que a loja manda pra cliente.
+- Feito com React Native, Expo e Supabase.
 
----
+**[Zelo](https://sejazelo.com)** é um programa de computador pra equipe que atende pelo WhatsApp.
 
-### Nichos atendidos
+- Guarda os dados num banco local e tem licença por chave e atualização automática assinada.
+- Feito com Tauri, Svelte, Node e SQLite.
 
-| Segmento | Automações |
+### Código aberto
+
+| Repositório | O que faz |
 |---|---|
-| Clínicas (odonto, vet, estética) | Recepcionista 24/7, confirmação de consulta, resgate de faltosos, coleta de avaliação Google |
-| Academias & Studios | Qualificação de lead, reativação de alunos, cobrança automática |
-| Pequenos negócios B2B | Prospecção outbound, agente de vendas BANT, diagnóstico de leads |
+| [mcp-server-python](https://github.com/Dimitrearaujo/mcp-server-python) | Servidor MCP com três ferramentas: busca em base de conhecimento, contexto do negócio e resumo |
+| [langchain-agent-processos](https://github.com/Dimitrearaujo/langchain-agent-processos) | Agente ReAct com quatro ferramentas próprias que procura gargalo em processo de empresa |
+| [rag-python-documentos](https://github.com/Dimitrearaujo/rag-python-documentos) | RAG sem framework: leitura de PDF, embeddings, busca vetorial em SQLite e resposta pelo Claude |
+| [claude-ops-agent](https://github.com/Dimitrearaujo/claude-ops-agent) | Lê uma lista de tarefas, acha o que está atrasado e manda um resumo no Slack ou por e-mail |
+| [shopify-automation-hub](https://github.com/Dimitrearaujo/shopify-automation-hub) | Recebe webhooks da Shopify com verificação HMAC e repassa pra Notion, Slack e Klaviyo |
+| [n8n-processamento-nf](https://github.com/Dimitrearaujo/n8n-processamento-nf) | Fluxo no n8n que transforma nota fiscal recebida por e-mail em linha de planilha |
 
----
+### De onde eu venho
 
-### Projetos
-
-| Projeto | Descrição | Stack |
-|---|---|---|
-| [lead-machine-lite](https://github.com/Dimitrearaujo/lead-machine-lite) | LP pública + diagnóstico empresarial automático via Claude API | Python, FastAPI, Cloudflare Tunnel |
-| [whatsapp-prospecting-engine](https://github.com/Dimitrearaujo/whatsapp-prospecting-engine) | Motor de prospecção outbound com rate limiter anti-bloqueio | Python, Evolution API, Resend, SQLite |
-| [agente-clinica-whatsapp](https://github.com/Dimitrearaujo/agente-clinica-whatsapp) | 5 agentes WhatsApp para clínicas: recepcionista 24/7, confirmador, resgate, NPS e painel da gestora | Python, FastAPI, Claude API, SQLite |
-| [rag-python-documentos](https://github.com/Dimitrearaujo/rag-python-documentos) | RAG em Python puro — PDF ingest, embeddings, SQLite vectorstore, cosine similarity, Claude generator | Python, OpenAI Embeddings, Claude API |
-| [multi-agent-vendas-python](https://github.com/Dimitrearaujo/multi-agent-vendas-python) | 5 agentes de vendas: diagnóstico, qualificação BANT, análise de call, proposta e simulador de objeções | Python, Claude API |
-| [n8n-agente-whatsapp-enterprise](https://github.com/Dimitrearaujo/n8n-agente-whatsapp-enterprise) | Agente WhatsApp com RAG, Redis e escalonamento humano | n8n, OpenRouter, Supabase |
-| [n8n-clinica-multiagentes](https://github.com/Dimitrearaujo/n8n-clinica-multiagentes) | Secretária virtual para clínica com 3 médicos e CRM | n8n, OpenAI |
-| [n8n-sistema-delivery-ia](https://github.com/Dimitrearaujo/n8n-sistema-delivery-ia) | Sistema completo de delivery com 7 agentes de IA | n8n, OpenAI, Airtable, Supabase |
-
----
-
-### Stats
-
-![GitHub Stats](https://github-readme-stats.vercel.app/api?username=Dimitrearaujo&show_icons=true&theme=dark&hide_border=true&include_all_commits=true)
-![Top Langs](https://github-readme-stats.vercel.app/api/top-langs/?username=Dimitrearaujo&layout=compact&theme=dark&hide_border=true)
-
----
+Venho de 17 anos em suporte e infraestrutura de TI, mantendo sistema dos outros de pé. É de lá que vem a mania de perguntar como uma coisa quebra antes de perguntar se ela funciona.
 
 ### Contato
 
-- WhatsApp: [+55 85 98932-1168](https://wa.me/5585989321168)
-- Email: dimitrearaujo@gmail.com
+[Site](https://cdtech-site.pages.dev) · [LinkedIn](https://www.linkedin.com/in/dimitrearaujo/) · [WhatsApp](https://wa.me/5585989321168) · dimitrearaujo@gmail.com
